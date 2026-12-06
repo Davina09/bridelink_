@@ -1,0 +1,60 @@
+/* BrideLink - Logout Confirmation Popup */
+.logout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(35, 10, 20, .48);
+  backdrop-filter: blur(4px);
+}
+.logout-modal-overlay.show { display: flex; }
+.logout-modal {
+  width: min(100%, 390px);
+  padding: 30px 28px 25px;
+  background: #fff;
+  border: 1px solid #f0e5e8;
+  border-radius: 18px;
+  box-shadow: 0 22px 70px rgba(50, 0, 20, .2);
+  text-align: center;
+  animation: logoutPop .2s ease-out;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+@keyframes logoutPop {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.logout-modal-icon {
+  width: 58px; height: 58px; margin: 0 auto 17px;
+  display: grid; place-items: center;
+  border-radius: 50%; background: #f8edf0; color: #800227;
+  font-size: 27px;
+}
+.logout-modal h2 {
+  margin: 0 0 9px; color: #570019;
+  font: 600 22px 'Playfair Display', Georgia, serif;
+}
+.logout-modal p {
+  margin: 0 auto 24px; max-width: 290px;
+  color: #897d82; font-size: 12px; line-height: 1.7;
+}
+.logout-modal-actions { display: flex; gap: 10px; }
+.logout-modal-actions button {
+  flex: 1; min-height: 43px; border-radius: 8px;
+  font: 700 12px 'DM Sans', Arial, sans-serif; cursor: pointer;
+  transition: .18s;
+}
+.logout-cancel {
+  border: 1px solid #eee3e6; background: #fff; color: #6f5d64;
+}
+.logout-cancel:hover { background: #faf6f7; }
+.logout-confirm {
+  border: 1px solid #800227; background: #800227; color: #fff;
+}
+.logout-confirm:hover { background: #5d001c; }
+@media(max-width:420px) {
+  .logout-modal { padding: 26px 20px 21px; }
+  .logout-modal h2 { font-size: 20px; }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#800227">
+  <title>Dashboard Vendor - BrideLink</title>
+  <link rel="stylesheet" href="dashboard-vendor.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">♡</span><span>Bride<span>Link</span><small>VENDOR CENTER</small></span></a>
+    <div class="profile">
+      <div class="avatar">SW</div>
+      <div><strong>Sylphina Wedding</strong><small>Vendor</small></div>
+    </div>
+    <nav>
+      <a class="active" href="dashboard-vendor.html">▦ <span>Dashboard</span></a>
+      <a href="pesanan-vendor.html">▤ <span>Pesanan Masuk</span></a>
+      <a href="pelaminan-vendor.html">♧ <span>Kelola Pelaminan</span></a>
+      <a href="kalender-vendor.html">▦ <span>Kalender</span></a>
+      <a href="ratul1.html">☆ <span>Ulasan</span></a>
+    </nav>
+    <div class="sidebar-bottom"></a><a href="login-vendor.html">↪ <span>Keluar</span></a></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div><p class="eyebrow">VENDOR CENTER</p><h1>Dashboard</h1></div>
+      <div class="top-actions"><span class="today" id="todayLabel"></span><div class="avatar small">SW</div></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow light">SELAMAT DATANG KEMBALI</p><h2>Sylphina Wedding Organizer</h2><p>Pantau pesanan, katalog pelaminan, dan performa tokomu di sini.</p></div>
+      <div class="welcome-icon">♡</div>
+    </section>
+
+    <section class="section-head"><div><h2>Ringkasan Bisnis</h2><p>Data dihitung dari file pesanan dan katalog pelaminan.</p></div><span class="live"><i></i> Data lokal</span></section>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-top"><span>Total seluruh pesanan</span><b class="stat-icon burgundy">▤</b></div><strong id="totalOrders">—</strong><small>Semua status pesanan</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pesanan akan datang</span><b class="stat-icon gold">◷</b></div><strong id="upcomingOrders">—</strong><small id="upcomingHint">Acara hari ini dan mendatang</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pelaminan terdaftar</span><b class="stat-icon pink">♧</b></div><strong id="listedItems">—</strong><small>Produk milik vendor ini</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Rating rata-rata</span><b class="stat-icon gold">★</b></div><strong id="averageRating">—</strong><small id="reviewCount">Berdasarkan data katalog</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pesanan selesai</span><b class="stat-icon green">✓</b></div><strong id="completedOrders">—</strong><small>Berstatus selesai</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pengajuan Pembatalan</span><b class="stat-icon orange">!</b></div><strong id="pendingOrders">—</strong><small>Perlu dipantau</small></article>
+    </section>
+
+    <section class="revenue-row">
+      <article class="revenue-card"><div><p class="eyebrow light">TOTAL NILAI PESANAN LUNAS</p><h2 id="paidRevenue">Rp0</h2><p>Akumulasi pesanan dengan status pembayaran “Lunas”.</p></div><span>↗</span></article>
+      <article class="mini-card"><span class="mini-label">Pesanan terkonfirmasi mendatang</span><strong id="confirmedUpcoming">0</strong><small>Tidak termasuk yang pengajuan pembatalan</small></article>
+      <article class="mini-card"><span class="mini-label">Total ulasan</span><strong id="totalReviews">0</strong><small>Jumlah ulasan pada katalog vendor</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-head"><div><h2>Pesanan Terbaru</h2><p>Diambil langsung dari data-pesanan.js</p></div><a href="pesanan-vendor.html">Lihat semua →</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Pelanggan</th><th>Pelaminan</th><th>Tanggal acara</th><th>Pembayaran</th><th>Status</th></tr></thead><tbody id="ordersTable"><tr><td colspan="5" class="empty">Memuat data pesanan...</td></tr></tbody></table></div>
+      </article>
+      <article class="panel upcoming-panel">
+        <div class="panel-head"><div><h2>Jadwal Mendatang</h2><p>Pesanan yang sudah terkonfirmasi</p></div><a href="kalender-vendor.html">Kalender →</a></div>
+        <div id="upcomingList" class="upcoming-list"><p class="empty">Memuat jadwal...</p></div>
+      </article>
+    </section>
+    <footer>© 2026 BrideLink Vendor Center</footer>
+  </main>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Urutan penting: muat sumber data sebelum dashboard-vendor.js -->
+  <script src="data-pesanan.js"></script>
+  <script src="data-pelaminan.js"></script>
+  <script src="dashboard-vendor.js"></script>
+</body>
+</html>

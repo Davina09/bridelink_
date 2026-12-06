@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#800227">
+  <title>Kalender Vendor - BrideLink</title>
+  <link rel="stylesheet" href="dashboard-vendor.css">
+  <link rel="stylesheet" href="kalender-vendor.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard-vendor.html">
+      <span class="brand-mark">♡</span>
+      <span>Bride<span>Link</span><small>VENDOR CENTER</small></span>
+    </a>
+    <div class="profile">
+      <div class="avatar">SW</div>
+      <div><strong>Sylphina Wedding</strong><small>Vendor</small></div>
+    </div>
+    <nav>
+      <a href="dashboard-vendor.html">▦ <span>Dashboard</span></a>
+      <a href="pesanan-vendor.html">▤ <span>Pesanan Masuk</span></a>
+      <a href="pelaminan-vendor.html">♧ <span>Kelola Pelaminan</span></a>
+      <a class="active" href="kalender-vendor.html">▦ <span>Kalender</span></a>
+      <a href="ulasan-vendor.html">☆ <span>Ulasan</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="profil-vendor.html">⚙ <span>Pengaturan</span></a>
+      <a href="login.html">↪ <span>Keluar</span></a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-header">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">☰</button>
+        <div>
+          <p class="eyebrow">VENDOR CENTER</p>
+          <h1>Kalender Ketersediaan</h1>
+          <p class="subtitle">Atur tanggal tersedia dan tanggal yang tidak menerima pemesanan.</p>
+        </div>
+      </div>
+      <div class="header-avatar">SW</div>
+    </header>
+
+    <section class="calendar-summary">
+      <article class="calendar-stat"><span class="stat-symbol booked-symbol">▦</span><div><p>Sudah Dipesan</p><strong id="bookedCount">0</strong></div></article>
+      <article class="calendar-stat"><span class="stat-symbol blocked-symbol">⊘</span><div><p>Ditutup Vendor</p><strong id="blockedCount">0</strong></div></article>
+      <article class="calendar-stat"><span class="stat-symbol available-symbol">✓</span><div><p>Tanggal Tersedia</p><strong id="availableCount">0</strong></div></article>
+    </section>
+
+    <section class="calendar-layout">
+      <div class="calendar-panel">
+        <div class="calendar-toolbar">
+          <div><p class="eyebrow">JADWAL TOKO</p><h2 id="monthTitle">Desember 2026</h2><p class="calendar-subtitle">Pilih tanggal untuk mengubah ketersediaan.</p></div>
+          <div class="month-controls">
+            <button type="button" id="prevMonth" aria-label="Bulan sebelumnya">‹</button>
+            <button type="button" id="todayButton">Hari Ini</button>
+            <button type="button" id="nextMonth" aria-label="Bulan berikutnya">›</button>
+          </div>
+        </div>
+
+        <div class="select-row">
+          <label for="pelaminanSelect">Pilih pelaminan</label>
+          <select id="pelaminanSelect"><option value="">Memuat pelaminan...</option></select>
+        </div>
+
+        <div class="calendar-legend">
+          <span><i class="legend-dot available"></i>Tersedia</span>
+          <span><i class="legend-dot booked"></i>Sudah dipesan</span>
+          <span><i class="legend-dot blocked"></i>Ditutup vendor</span>
+          <span><i class="legend-dot past"></i>Sudah lewat</span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid" aria-label="Kalender ketersediaan">
+          <div class="weekday">Min</div><div class="weekday">Sen</div><div class="weekday">Sel</div><div class="weekday">Rab</div><div class="weekday">Kam</div><div class="weekday">Jum</div><div class="weekday">Sab</div>
+        </div>
+        <p class="calendar-help">Klik tanggal yang masih tersedia untuk menutupnya. Klik tanggal merah untuk membukanya kembali. Tanggal yang sudah dipesan pelanggan tidak dapat diubah.</p>
+      </div>
+
+      <aside class="detail-panel">
+        <div class="detail-heading"><div><p class="eyebrow">PENGELOLAAN TANGGAL</p><h2>Detail Tanggal</h2><p id="selectedDateLabel">Pilih tanggal pada kalender</p></div><span class="detail-icon">▦</span></div>
+        <div class="selected-date-card">
+          <div class="date-number" id="selectedDay">—</div>
+          <div><strong id="selectedMonth">Belum dipilih</strong><span id="selectedWeekday">Klik salah satu tanggal</span></div>
+        </div>
+        <div class="status-detail">
+          <span class="field-label">Status ketersediaan</span>
+          <span class="status-pill" id="selectedStatus">Belum dipilih</span>
+          <p id="statusDescription">Pilih tanggal untuk melihat status dan mengubah ketersediaannya.</p>
+        </div>
+        <button class="toggle-status-btn" id="toggleStatus" type="button" disabled>Tutup Tanggal</button>
+        <div class="booking-note"><span>ⓘ</span><p>Tanggal dengan pesanan pelanggan akan terkunci otomatis untuk mencegah pemesanan ganda.</p></div>
+        <div class="upcoming-box"><h3>Jadwal Terdekat</h3><div id="upcomingList"><p class="empty-note">Belum ada jadwal.</p></div></div>
+      </aside>
+    </section>
+    <footer class="page-footer">© 2026 BrideLink. All Rights Reserved.</footer>
+  </main>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="data-pesanan.js"></script>
+<script src="data-pelaminan.js"></script>
+<script src="kalender-vendor.js"></script>
+</body>
+</html>

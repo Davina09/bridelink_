@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#800227">
+  <title>Kelola Pelaminan - BrideLink</title>
+  <link rel="stylesheet" href="dashboard-vendor.css">
+  <link rel="stylesheet" href="kelola-pelaminan.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard-vendor.html">
+      <span class="brand-mark">♡</span>
+      <span>Bride<span>Link</span><small>VENDOR CENTER</small></span>
+    </a>
+    <div class="profile">
+      <div class="avatar">SW</div>
+      <div><strong>Sylphina Wedding</strong><small>Vendor</small></div>
+    </div>
+    <nav>
+      <a href="dashboard-vendor.html">▦ <span>Dashboard</span></a>
+      <a href="pesanan-vendor.html">▤ <span>Pesanan Masuk</span></a>
+      <a class="active" href="pelaminan-vendor.html">♧ <span>Kelola Pelaminan</span></a>
+      <a href="kalender-vendor.html">▦ <span>Kalender</span></a>
+      <a href="ulasan-vendor.html">☆ <span>Ulasan</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="profil-vendor.html">⚙ <span>Pengaturan</span></a>
+      <a href="login.html">↪ <span>Keluar</span></a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-header">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">☰</button>
+        <div>
+          <p class="eyebrow">VENDOR CENTER</p>
+          <h1>Kelola Pelaminan</h1>
+          <p class="subtitle">Atur koleksi pelaminan, harga, dan informasi yang dilihat pelanggan.</p>
+        </div>
+      </div>
+      <div class="header-avatar">SW</div>
+    </header>
+
+    <section class="summary-grid" aria-label="Ringkasan pelaminan">
+      <article class="summary-card">
+        <span class="summary-icon rose">♧</span>
+        <div><p>Total Pelaminan</p><strong id="totalCount">0</strong></div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon green">✓</span>
+        <div><p>Ditampilkan</p><strong id="activeCount">0</strong></div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon gold">Ⅱ</span>
+        <div><p>Disembunyikan</p><strong id="hiddenCount">0</strong></div>
+      </article>
+    </section>
+
+    <section class="content-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Daftar Pelaminan</h2>
+          <p>Kelola koleksi dekorasi pelaminan milik tokomu.</p>
+        </div>
+        <button class="primary-button" id="addButton" type="button">＋ Tambah Pelaminan</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Cari nama pelaminan..." autocomplete="off">
+        </label>
+        <select id="visibilityFilter" aria-label="Filter status">
+          <option value="">Semua Status</option>
+          <option value="active">Ditampilkan</option>
+          <option value="hidden">Disembunyikan</option>
+        </select>
+      </div>
+
+      <div id="listingGrid" class="listing-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">♧</div>
+        <h3>Belum Ada Pelaminan</h3>
+        <p>Tambahkan koleksi pelaminan pertamamu agar pelanggan bisa melihatnya.</p>
+        <button class="primary-button" id="emptyAddButton" type="button">＋ Tambah Pelaminan</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="formModal" aria-hidden="true">
+  <section class="form-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-heading">
+      <div><p class="eyebrow">KOLEKSI TOKO</p><h2 id="modalTitle">Tambah Pelaminan</h2></div>
+      <button class="close-button" id="closeModal" type="button" aria-label="Tutup">×</button>
+    </div>
+    <form id="pelaminanForm">
+      <input type="hidden" id="itemId">
+      <div class="form-grid">
+        <label class="field full">
+          <span>Nama Pelaminan <b>*</b></span>
+          <input id="name" type="text" maxlength="80" placeholder="Contoh: Ivory Royal Wedding" required>
+        </label>
+        <label class="field">
+          <span>Kategori <b>*</b></span>
+          <select id="category" required>
+            <option value="">Pilih kategori</option>
+            <option>Tradisional</option>
+            <option>Modern</option>
+            <option>Minimalis</option>
+            <option>Luxury</option>
+            <option>Adat</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Harga Paket (Rp) <b>*</b></span>
+          <input id="price" type="number" min="0" step="1000" placeholder="15000000" required>
+        </label>
+        <label class="field full">
+          <span>Lokasi <b>*</b></span>
+          <input id="location" type="text" maxlength="120" placeholder="Contoh: Palembang, Sumatera Selatan" required>
+        </label>
+        <label class="field full">
+          <span>Deskripsi</span>
+          <textarea id="description" rows="3" maxlength="500" placeholder="Jelaskan konsep, warna, dan keunggulan pelaminan..."></textarea>
+        </label>
+        <section class="field full package-editor">
+          <div class="editor-heading"><div><span>Paket Pelaminan <b>*</b></span><small>Buat satu atau beberapa paket seperti yang tampil di halaman detail.</small></div><button type="button" class="secondary-button" id="addPackageButton">＋ Tambah Paket</button></div>
+          <div id="packageEditorList" class="package-editor-list"></div>
+        </section>
+        <section class="field full availability-editor">
+          <div class="editor-heading"><div><span>Tanggal Tidak Tersedia</span><small>Klik tanggal untuk menandai merah (sudah dibooking). Klik lagi untuk membuka tanggal.</small></div></div>
+          <div class="manage-calendar">
+            <div class="manage-calendar-head"><button type="button" id="managePrevMonth">‹</button><strong id="manageCalendarTitle"></strong><button type="button" id="manageNextMonth">›</button></div>
+            <div class="manage-calendar-week"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+            <div id="manageCalendarDays" class="manage-calendar-days"></div>
+            <div class="manage-calendar-legend"><span><i></i> Tersedia</span><span><i class="red"></i> Tidak tersedia</span></div>
+            <p id="manageBookedSummary" class="manage-booked-summary">Belum ada tanggal yang ditandai.</p>
+          </div>
+        </section>
+        <label class="field full">
+          <span>Foto Pelaminan</span>
+          <input id="photo" type="file" accept="image/*">
+          <small>Gunakan foto JPG, PNG, atau WebP. Maksimal 2 MB.</small>
+          <img id="photoPreview" class="photo-preview" alt="Pratinjau foto" hidden>
+        </label>
+        <label class="switch-field full">
+          <input id="isActive" type="checkbox" checked>
+          <span><strong>Tampilkan kepada pelanggan</strong><small>Jika dimatikan, pelaminan tidak ditampilkan pada katalog pelanggan.</small></span>
+        </label>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="modal-actions">
+        <button class="secondary-button" id="cancelButton" type="button">Batal</button>
+        <button class="primary-button" type="submit" id="saveButton">Simpan Pelaminan</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="data-pelaminan.js"></script>
+<script src="kelola-pelaminan.js"></script>
+</body>
+</html>

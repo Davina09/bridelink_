@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#800227">
+  <title>Pesanan Masuk - BrideLink</title>
+  <link rel="stylesheet" href="pesanan-vendor.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard-vendor.html">
+      <span class="brand-mark">♡</span>
+      <span>Bride<span>Link</span><small>VENDOR CENTER</small></span>
+    </a>
+
+    <div class="profile">
+      <div class="avatar">SW</div>
+      <div><strong>Sylphina Wedding</strong><small>Vendor</small></div>
+    </div>
+
+    <nav>
+      <a href="dashboard-vendor.html">▦ <span>Dashboard</span></a>
+      <a class="active" href="pesanan-vendor.html">▤ <span>Pesanan Masuk</span></a>
+      <a href="pelaminan-vendor.html">♧ <span>Kelola Pelaminan</span></a>
+      <a href="kalender-vendor.html">▦ <span>Kalender</span></a>
+      <a href="ulasan-vendor.html">☆ <span>Ulasan</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="profil-vendor.html">⚙ <span>Pengaturan</span></a>
+      <a href="login.html" class="logout">↪ <span>Keluar</span></a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button class="menu-btn" id="hamburger" aria-label="Buka menu">☰</button>
+        <div><h2>Pesanan Masuk</h2><p>Kelola dan pantau pesanan pelanggan tokomu.</p></div>
+      </div>
+      <div class="top-actions">
+        <span class="today" id="todayLabel"></span><div class="avatar small">SW</div>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <section class="page-intro">
+        <div><h1>Daftar Pesanan</h1><p>Lihat informasi pemesanan, jadwal acara, dan pembayaran pelanggan.</p></div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card"><div class="summary-icon icon-maroon">▤</div><div><span>Total Pesanan</span><strong id="totalCount">0</strong></div></article>
+        <article class="summary-card"><div class="summary-icon icon-green">✓</div><div><span>Terkonfirmasi</span><strong id="confirmedCount">0</strong></div></article>
+        <article class="summary-card"><div class="summary-icon icon-gold">◷</div><div><span>Pengajuan Pembatalan</span><strong id="pendingCount">0</strong></div></article>
+        <article class="summary-card"><div class="summary-icon icon-blue">▣</div><div><span>Acara Mendatang</span><strong id="upcomingCount">0</strong></div></article>
+      </section>
+
+      <section class="orders-panel">
+        <div class="panel-heading">
+          <div><h2>Semua Pesanan</h2><p>Data pesanan Sylphina Wedding Organizer.</p></div>
+          <button class="export-btn" id="exportButton">⇩ Export PDF</button>
+        </div>
+        <div class="filter-bar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama pelanggan atau kode pesanan..."></label>
+          <select id="statusFilter" aria-label="Filter status">
+            <option value="">Semua Status</option>
+            <option value="Terkonfirmasi">Terkonfirmasi</option>
+            <option value="Pengajuan Pembatalan">Pengajuan Pembatalan</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+          <select id="dateFilter" aria-label="Filter tanggal">
+            <option value="">Semua Jadwal</option>
+            <option value="upcoming">Acara Mendatang</option>
+            <option value="past">Acara Lewat</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>KODE PESANAN</th><th>PELANGGAN</th><th>PAKET PELAMINAN</th><th>TANGGAL ACARA</th><th>TOTAL PEMBAYARAN</th><th>STATUS</th><th></th></tr></thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">♡</div><h3>Pesanan tidak ditemukan</h3><p>Coba ubah kata pencarian atau filter yang kamu gunakan.</p></div>
+        <div class="table-footer"><span id="showingCount">Menampilkan 0 pesanan</span><span id="dataSourceLabel">Sumber: data-pesanan.js</span></div>
+      </section>
+      <footer class="page-footer">© 2026 BrideLink. All Rights Reserved.</footer>
+    </div>
+  </main>
+</div>
+<div class="overlay" id="sidebarOverlay"></div>
+
+<div class="modal-overlay" id="detailModal">
+  <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-header"><div><span class="eyebrow">INFORMASI PEMESANAN</span><h2 id="detailTitle">Detail Pesanan</h2><p id="detailCode"></p></div><button class="close-button" id="closeModal" aria-label="Tutup">×</button></div>
+    <div id="detailContent"></div>
+    <div class="modal-actions"><button class="btn-close" id="closeDetail">Tutup</button></div>
+  </section>
+</div>
+
+<!-- Muat setiap file hanya satu kali agar event tidak terpasang ganda. -->
+<script src="data-pesanan.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="pesanan-vendor.js"></script>
+</body>
+</html>
