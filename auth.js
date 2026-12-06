@@ -126,77 +126,106 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /* ========= VALIDASI DAFTAR ========= */
+   
+/* ========= VALIDASI DAFTAR ========= */
 
-    const regForm = document.getElementById("registerForm");
-    const regAlert = document.getElementById("registerAlert");
+const regForm = document.getElementById("registerForm");
+const regAlert = document.getElementById("registerAlert");
 
-    if (regForm) {
-        const v = makeValidator(regForm, regAlert);
-        const nama = regForm.elements["nama"];
-        const email = regForm.elements["email"];
-        const telepon = regForm.elements["telepon"];
-        const password = regForm.elements["password"];
-        const konfirmasi = regForm.elements["konfirmasi"];
+if (regForm) {
+    const v = makeValidator(regForm, regAlert);
 
-        regForm.addEventListener("submit", function (e) {
-            v.reset();
-            let first = null;
-            function fail(input, msg) {
-                v.setError(input, msg);
-                if (!first) first = input;
+    const nama = regForm.elements["nama"];
+    const email = regForm.elements["email"];
+    const telepon = regForm.elements["telepon"];
+    const password = regForm.elements["password"];
+    const konfirmasi = regForm.elements["konfirmasi"];
+
+    regForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        v.reset();
+        let first = null;
+
+        function fail(input, msg) {
+            v.setError(input, msg);
+            if (!first) first = input;
+        }
+
+        // Validasi nama
+        if (nama.value.trim().length < 3) {
+            fail(nama, "Nama lengkap minimal 3 karakter.");
+        }
+
+        // Validasi email
+        const em = email.value.trim();
+
+        if (!em) {
+            fail(email, "Email wajib diisi.");
+        } else if (!EMAIL_RE.test(em)) {
+            fail(email, "Format email tidak valid.");
+        }
+
+        // Validasi nomor WhatsApp
+        const hp = telepon.value.replace(/[\s-]/g, "");
+
+        if (!hp) {
+            fail(telepon, "Nomor WhatsApp wajib diisi.");
+        } else if (!PHONE_RE.test(hp)) {
+            fail(telepon, "Nomor tidak valid. Contoh: 081234567890");
+        }
+
+        // Validasi password
+        if (password.value.length < 8) {
+            fail(password, "Password minimal 8 karakter.");
+        } else if (
+            !/\d/.test(password.value) ||
+            !/[A-Za-z]/.test(password.value)
+        ) {
+            fail(password, "Password harus berisi huruf dan angka.");
+        }
+
+        // Validasi konfirmasi password
+        if (!konfirmasi.value) {
+            fail(konfirmasi, "Konfirmasi password wajib diisi.");
+        } else if (konfirmasi.value !== password.value) {
+            fail(konfirmasi, "Konfirmasi password tidak sama.");
+        }
+
+        // Jika ada kesalahan, hentikan proses
+        if (!v.finish(first)) {
+            return;
+        }
+
+        // Jika semua valid, langsung ke halaman login
+        alert("Pendaftaran berhasil! Silakan login.");
+        window.location.href = "login.html";
+    });
+
+    /* ========= PILIH ROLE PENDAFTARAN ========= */
+
+    const halamanIni = window.location.pathname.includes("daftar-vendor")
+        ? "vendor"
+        : "pelanggan";
+
+    document.querySelectorAll('input[name="role"]').forEach(function (option) {
+        option.addEventListener("change", function () {
+            if (this.value === "vendor" && halamanIni !== "vendor") {
+                window.location.href = "daftar-vendor.html";
+            } else if (this.value === "pelanggan" && halamanIni !== "pelanggan") {
+                window.location.href = "register.html";
             }
-
-            if (nama.value.trim().length < 3) {
-                fail(nama, "Nama lengkap minimal 3 karakter.");
-            }
-
-            const em = email.value.trim();
-            if (!em) fail(email, "Email wajib diisi.");
-            else if (!EMAIL_RE.test(em)) fail(email, "Format email tidak valid.");
-
-            const hp = telepon.value.replace(/[\s-]/g, "");
-            if (!hp) fail(telepon, "Nomor WhatsApp wajib diisi.");
-            else if (!PHONE_RE.test(hp)) fail(telepon, "Nomor tidak valid. Contoh: 081234567890");
-
-            if (password.value.length < 8) {
-                fail(password, "Password minimal 8 karakter.");
-            } else if (!/\d/.test(password.value) || !/[A-Za-z]/.test(password.value)) {
-                fail(password, "Password harus berisi huruf dan angka.");
-            }
-
-            if (!konfirmasi.value) {
-                fail(konfirmasi, "Konfirmasi password wajib diisi.");
-            } else if (konfirmasi.value !== password.value) {
-                fail(konfirmasi, "Konfirmasi password tidak sama.");
-            }
-
-            if (!v.finish(first)) e.preventDefault();
         });
+    });
 
-                       /* ========= PILIH ROLE PENDAFTARAN ========= */
+    // Samakan pilihan role dengan halaman yang sedang dibuka
+    window.addEventListener("pageshow", function () {
+        const radio = document.querySelector(
+            'input[name="role"][value="' + halamanIni + '"]'
+        );
 
-        const halamanIni = window.location.pathname.indexOf("daftar-vendor") !== -1
-            ? "vendor"
-            : "pelanggan";
+        if (radio) radio.checked = true;
+    });
+}
 
-        document.querySelectorAll('input[name="role"]').forEach(function (option) {
-            option.addEventListener("change", function () {
-                if (this.value === "vendor" && halamanIni !== "vendor") {
-                    window.location.href = "daftar-vendor.html";
-                } else if (this.value === "pelanggan" && halamanIni !== "pelanggan") {
-                    window.location.href = "register.html";
-                }
-            });
-        });
-
-        // Tombol Back: samakan pilihan dengan halaman yang sedang dibuka
-        window.addEventListener("pageshow", function () {
-            const radio = document.querySelector(
-                'input[name="role"][value="' + halamanIni + '"]'
-            );
-            if (radio) radio.checked = true;
-        });
-    }   // tutup if (regForm)
-
-});     // tutup DOMContentLoaded
+}); // Penutup DOMContentLoaded
