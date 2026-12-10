@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const overlay = document.getElementById("sidebarOverlay");
 
     function toggleSidebar() {
-        sidebar.classList.toggle("active");
-        overlay.classList.toggle("active");
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("show");
     }
 
     hamburgerBtn.addEventListener("click", toggleSidebar);
@@ -160,7 +160,3 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
-
-<script src="pesanan.js"></script>
-</body>
-</html>
